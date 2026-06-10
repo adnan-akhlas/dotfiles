@@ -1,0 +1,118 @@
+# VARIABLES
+$wall = $HOME/Pictures/Wallpapers/astronaut.png
+
+# BACKGROUND
+background {
+    monitor =
+    path = $wall
+    blur_passes = 2
+    contrast = 0.8916
+    brightness = 0.8172
+    vibrancy = 0.1696
+    vibrancy_darkness = 0.0
+}
+
+# GENERAL
+general {
+}
+
+# GREETINGS
+label {
+    monitor =
+    text = Welcome Adnan!
+    color = rgb(205, 214, 244)
+    font_size = 42
+    font_family = JetBrainsMono Nerd Font
+    position = -420, 240
+    halign = center
+    valign = center
+}
+
+# Time
+label {
+    monitor =
+    text = cmd[update:1000] echo "<span>$(date +"%I:%M")</span>"
+    color = rgb(205, 214, 244)
+    font_size = 32
+    font_family = JetBrainsMono Nerd Font
+    position = -420, 180
+    halign = center
+    valign = center
+}
+
+# Day-Month-Date
+label {
+    monitor =
+    text = cmd[update:1000] echo "$(date +"%A, %B %d")"
+    color = rgba(205, 214, 224, .75)
+    font_size = 16
+    text_align = left
+    font_family = JetBrainsMono Nerd Font
+    position = 40, 310
+    halign = left
+    valign = center
+}
+
+# Profile-Photo
+image {
+    monitor =
+    path = $wall
+    border_size = 3
+    border_color = rgba(137, 180, 250, .75)
+    size = 120
+    rounding = -1
+    rotate = 0
+    reload_time = -1
+    reload_cmd =
+    position = -420, 40
+    halign = center
+    valign = center
+}
+
+# USER-BOX
+shape {
+    monitor =
+    size = 280, 45
+    color = rgba(88, 91, 112, 0.4)
+    rounding = -1
+    border_size = 0
+    border_color = rgb(255, 255, 255)
+    rotate = 0
+    xray = false
+
+    position = -420, -70
+    halign = center
+    valign = center
+}
+
+# USER
+label {
+    monitor =
+    text =   $USER
+    color = rgb(186, 194, 222)
+    font_size = 14
+    font_family = JetBrainsMono Nerd Font
+    position = -420, -70
+    halign = center
+    valign = center
+}
+
+# INPUT FIELD
+input-field {
+    monitor =
+    size = 280, 45
+    outline_thickness = 0
+    dots_size = 0.2
+    dots_spacing = 0.2
+    dots_center = true
+    outer_color = rgba(255, 255, 255, 0)
+    inner_color = rgba(88, 91, 112, 0.4)
+    font_color = rgb(205, 214, 244)
+    fade_on_empty = false
+    font_family = JetBrainsMono Nerd Font
+    placeholder_text = <i><span foreground="##bac2de">🔒 Enter Pass</span></i>
+    hide_input = false
+    position = -420, -130
+    halign = center
+    valign = center
+}

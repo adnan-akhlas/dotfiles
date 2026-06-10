@@ -1,0 +1,80 @@
+# Aura-inspired Starship Prompt
+
+add_newline = false
+
+format = """
+$cmd_duration $directory$git_branch
+  $character"""
+
+[character]
+success_symbol = "[ ](bold #a277ff)"
+error_symbol = "[ ](bold #ff6767)"
+
+[package]
+disabled = true
+
+[directory]
+home_symbol = " "
+read_only = "  "
+style = "bg:#21202e fg:#edecee"
+truncation_length = 1
+format = '[](bold #21202e)[ 󰉋 → $path ]($style)[](bold #21202e)'
+
+[directory.substitutions]
+"Desktop" = "  "
+"Documents" = "  "
+"Downloads" = "  "
+"Music" = " 󰎈 "
+"Pictures" = "  "
+"Videos" = "  "
+"GitHub" = " 󰊤 "
+
+[git_branch]
+symbol = "󰘬"
+style = "bg:#a277ff"
+truncation_length = 12
+truncation_symbol = ""
+format = ' 󰜥 [](bold #a277ff)[$symbol $branch(:$remote_branch)](fg:#15141b bg:#a277ff)[](bold #a277ff)'
+
+[cmd_duration]
+min_time = 0
+format = '[](bold #61ffca)[󰪢 $duration](bold fg:#15141b bg:#61ffca)[](bold #61ffca)'
+
+[username]
+show_always = true
+style_user = "bold bg:#a277ff fg:#15141b"
+style_root = "bold bg:#ff6767 fg:#15141b"
+format = "[](bold #a277ff)[$user]($style)"
+
+[hostname]
+ssh_only = false
+disabled = false
+format = "[•$hostname](bg:#a277ff bold fg:#15141b)[](bold #a277ff)"
+
+[git_commit]
+commit_hash_length = 4
+tag_symbol = " "
+
+[git_state]
+format = '[\\($state( $progress_current of $progress_total)\\)]($style) '
+
+[git_status]
+conflicted = " 🏳 "
+ahead = " 🏎💨 "
+behind = " 😰 "
+diverged = " 😵 "
+untracked = " 🤷 "
+stashed = " 📦 "
+modified = " 📝 "
+staged = '[++($count)](green)'
+renamed = " ✍ "
+deleted = " 🗑 "
+
+[line_break]
+disabled = false
+
+[memory_usage]
+disabled = true
+
+[time]
+disabled = true

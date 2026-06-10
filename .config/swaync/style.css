@@ -1,0 +1,376 @@
+/* ===================================================
+   SwayNC — Tokyo Night Modern Glassmorphism
+   ================================================== */
+
+* {
+  all: unset;
+  box-sizing: border-box;
+  font-family: "JetBrainsMono Nerd Font", "Inter", "Noto Sans", sans-serif;
+  font-size: 13px;
+  transition: all 0.15s ease-in-out;
+}
+
+/* ── Control Center Window ──────────────────────── */
+.control-center {
+  background: rgba(19, 20, 31, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(187, 154, 247, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border-radius: 20px;
+  color: #c0caf5;
+  padding: 18px 16px;
+  margin: 8px;
+}
+
+/* ── Floating Popups ────────────────────────────── */
+.floating-notifications {
+  background: transparent;
+}
+.blank-window {
+  background: transparent;
+}
+
+.notification-row {
+  outline: none;
+  padding: 6px 0;
+}
+
+/* ── Notification Card ──────────────────────────── */
+.notification {
+  background: #1a1b26;
+  border: 1px solid rgba(125, 207, 255, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 14px;
+  margin: 4px 0;
+}
+
+.notification:hover {
+  border-color: rgba(187, 154, 247, 0.35);
+  background: #1f2132;
+  box-shadow: 0 4px 16px rgba(187, 154, 247, 0.05);
+}
+
+.notification.critical {
+  background: rgba(247, 118, 142, 0.06);
+  border: 1px solid rgba(247, 118, 142, 0.3);
+  border-left: 4px solid #f7768e;
+}
+
+.notification.low {
+  border-color: rgba(115, 218, 202, 0.15);
+}
+
+.notification-content {
+  background: transparent;
+  padding: 14px 16px;
+}
+
+.notification-default-action {
+  background: transparent;
+  border-radius: 14px;
+}
+
+.notification-default-action:hover {
+  background: rgba(125, 207, 255, 0.02);
+}
+
+.close-button {
+  background: transparent;
+  color: #565f89;
+  border-radius: 8px;
+  min-width: 24px;
+  min-height: 24px;
+  margin: 10px 10px 0 0;
+  font-size: 11px;
+}
+
+.close-button:hover {
+  background: rgba(247, 118, 142, 0.15);
+  color: #f7768e;
+}
+
+.notification-icon {
+  border-radius: 10px;
+  margin-right: 14px;
+}
+
+.app-name {
+  font-size: 11px;
+  color: #7aa2f7;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.summary {
+  font-size: 14px;
+  font-weight: 700;
+  color: #acb0d0;
+  margin-top: 2px;
+}
+
+.body {
+  font-size: 12px;
+  color: #9aa5ce;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.time {
+  font-size: 10px;
+  color: #565f89;
+  margin-right: 6px;
+}
+
+.notification-body-image {
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.notification-action {
+  background: rgba(47, 50, 71, 0.5);
+  color: #a9b1d6;
+  border: 1px solid rgba(125, 207, 255, 0.08);
+  border-radius: 10px;
+  padding: 6px 14px;
+  margin: 2px 4px 10px;
+  font-weight: 600;
+}
+
+.notification-action:hover {
+  background: rgba(187, 154, 247, 0.15);
+  border-color: rgba(187, 154, 247, 0.4);
+  color: #bb9af7;
+}
+
+/* ── Header ─────────────────────────────────────── */
+.widget-title {
+  color: #c0caf5;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 4px 4px 14px;
+  border-bottom: 1px solid rgba(187, 154, 247, 0.15);
+  margin-bottom: 14px;
+}
+
+.widget-title > button {
+  background: rgba(187, 154, 247, 0.1);
+  color: #bb9af7;
+  border: 1px solid rgba(187, 154, 247, 0.2);
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.widget-title > button:hover {
+  background: rgba(247, 118, 142, 0.12);
+  border-color: rgba(247, 118, 142, 0.35);
+  color: #f7768e;
+  box-shadow: 0 0 10px rgba(247, 118, 142, 0.15);
+}
+
+/* ── Do Not Disturb ─────────────────────────────── */
+.widget-dnd {
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: rgba(30, 32, 48, 0.7);
+  border: 1px solid rgba(125, 207, 255, 0.08);
+  font-size: 13px;
+  font-weight: 600;
+  color: #a9b1d6;
+}
+
+.widget-dnd > switch {
+  background: #24283b;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  min-height: 24px;
+  min-width: 46px;
+}
+
+.widget-dnd > switch:checked {
+  background: #7aa2f7;
+}
+
+.widget-dnd > switch slider {
+  background: #a9b1d6;
+  border-radius: 50%;
+  min-height: 18px;
+  min-width: 18px;
+  margin: 3px;
+}
+
+.widget-dnd > switch:checked slider {
+  background: #1a1b26;
+  margin-left: 25px; /* Creates fluid snap animation */
+}
+
+/* ── Volume Widget ──────────────────────────────── */
+.widget-volume {
+  background: rgba(30, 32, 48, 0.7);
+  border: 1px solid rgba(125, 207, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.widget-volume > box > button {
+  background: rgba(122, 162, 247, 0.1);
+  border: 1px solid rgba(122, 162, 247, 0.2);
+  border-radius: 10px;
+  color: #7aa2f7;
+  padding: 0;
+  font-size: 15px;
+  min-width: 36px;
+  min-height: 36px;
+}
+
+.widget-volume > box > button:hover {
+  background: rgba(187, 154, 247, 0.15);
+  border-color: rgba(187, 154, 247, 0.35);
+  color: #bb9af7;
+}
+
+.widget-volume > box > scale trough {
+  background: #24283b;
+  border-radius: 10px;
+  min-height: 8px;
+  margin-left: 12px;
+}
+
+.widget-volume > box > scale trough highlight {
+  background: linear-gradient(90deg, #7aa2f7, #bb9af7);
+  border-radius: 10px;
+}
+
+.widget-volume > box > scale trough slider {
+  background: #c0caf5;
+  border-radius: 50%;
+  min-height: 14px;
+  min-width: 14px;
+  margin: -3px 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ── MPRIS Player ───────────────────────────────── */
+.widget-mpris {
+  background: rgba(30, 32, 48, 0.75);
+  border: 1px solid rgba(187, 154, 247, 0.15);
+  border-radius: 16px;
+  margin-bottom: 12px;
+  padding: 16px;
+}
+
+/* Individual player instance container */
+.widget-mpris-player {
+  background: rgba(26, 27, 38, 0.6);
+  border-radius: 12px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Album art layout adjustments */
+.widget-mpris > box > stack > box > image {
+  border-radius: 10px;
+  margin-right: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Metadata Text Structural Container */
+.widget-mpris > box > stack > box > box {
+  padding-left: 4px;
+}
+
+.widget-mpris-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #c0caf5;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.widget-mpris-subtitle {
+  font-size: 11px;
+  color: #7aa2f7;
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+/* Controls Action Row */
+.widget-mpris > box > stack > box > box > box {
+  margin-top: 12px;
+  /* Adjusts the spacing of play/skip buttons */
+}
+
+/* Back / Forward Controls */
+.widget-mpris > box > stack > box > box > box > button {
+  background: rgba(41, 46, 66, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  color: #a9b1d6;
+  border-radius: 8px;
+  min-width: 34px;
+  min-height: 34px;
+  font-size: 13px;
+  margin: 0 2px;
+}
+
+.widget-mpris > box > stack > box > box > box > button:hover {
+  background: rgba(122, 162, 247, 0.2);
+  color: #7aa2f7;
+  border-color: rgba(122, 162, 247, 0.3);
+}
+
+/* Distinct Play/Pause button styling */
+.widget-mpris > box > stack > box > box > box > button.play-pause-button {
+  background: rgba(187, 154, 247, 0.15);
+  border: 1px solid rgba(187, 154, 247, 0.3);
+  color: #bb9af7;
+  min-width: 40px;
+  min-height: 40px;
+  font-size: 16px;
+  border-radius: 10px;
+}
+
+.widget-mpris > box > stack > box > box > box > button.play-pause-button:hover {
+  background: #bb9af7;
+  color: #1a1b26;
+  box-shadow: 0 0 12px rgba(187, 154, 247, 0.4);
+}
+
+/* Media Slider Track Fixes */
+.widget-mpris > box > stack > box > scale trough {
+  background: rgba(36, 40, 59, 0.9);
+  border-radius: 6px;
+  min-height: 4px;
+  margin-top: 12px;
+}
+
+.widget-mpris > box > stack > box > scale trough highlight {
+  background: linear-gradient(90deg, #bb9af7, #7aa2f7);
+  border-radius: 6px;
+}
+
+.widget-mpris > box > stack > box > scale trough slider {
+  background: #c0caf5;
+  border-radius: 50%;
+  min-height: 8px;
+  min-width: 8px;
+  margin: -2px 0;
+}
+
+/* ── Scrollbar ──────────────────────────────────── */
+scrollbar {
+  background: transparent;
+  min-width: 4px;
+}
+
+scrollbar slider {
+  background: rgba(187, 154, 247, 0.15);
+  border-radius: 10px;
+  min-width: 4px;
+}
+
+scrollbar slider:hover {
+  background: rgba(187, 154, 247, 0.4);
+}

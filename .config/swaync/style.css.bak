@@ -1,0 +1,372 @@
+/* ===================================================
+   SwayNC — Tokyo Night (rounded panel + compact player)
+   ================================================== */
+
+* {
+  all: unset;
+  box-sizing: border-box;
+  font-family: "JetBrainsMono Nerd Font", "Noto Sans", monospace;
+  font-size: 13px;
+}
+
+/* ── Control Center Window ──────────────────────── */
+.control-center {
+  background: #13141f;
+  border: 1px solid rgba(187, 154, 247, 0.18);
+  border-radius: 18px;
+  color: #c0caf5;
+  padding: 16px 12px;
+  margin: 8px;
+}
+
+/* ── Floating Popups ────────────────────────────── */
+.floating-notifications {
+  background: transparent;
+}
+.blank-window {
+  background: transparent;
+}
+
+.notification-row {
+  outline: none;
+  padding: 4px 0;
+}
+
+/* ── Notification Card ──────────────────────────── */
+.notification {
+  background: #1e2030;
+  border: 1px solid rgba(125, 207, 255, 0.14);
+  border-radius: 14px;
+  margin: 5px 0;
+}
+
+.notification:hover {
+  border-color: rgba(187, 154, 247, 0.45);
+}
+
+.notification.critical {
+  background: #1e2030;
+  border: 1px solid rgba(247, 118, 142, 0.35);
+  border-left: 3px solid #f7768e;
+  border-radius: 14px;
+}
+
+.notification.low {
+  border-color: rgba(115, 218, 202, 0.2);
+}
+
+.notification-content {
+  background: transparent;
+  padding: 14px 16px;
+  border-radius: 14px;
+}
+
+.notification-default-action {
+  background: transparent;
+  border-radius: 14px;
+  padding: 0;
+  margin: 0;
+}
+
+.notification-default-action:hover {
+  background: rgba(125, 207, 255, 0.04);
+}
+
+.close-button {
+  background: transparent;
+  color: #565f89;
+  border-radius: 6px;
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0;
+  margin: 8px 8px 0 0;
+  font-size: 11px;
+}
+
+.close-button:hover {
+  background: rgba(247, 118, 142, 0.2);
+  color: #f7768e;
+}
+
+.notification-icon {
+  border-radius: 10px;
+  margin: 0 16px 0 0;
+}
+
+.app-name {
+  font-size: 11px;
+  color: #bb9af7;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.summary {
+  font-size: 13px;
+  font-weight: 700;
+  color: #c0caf5;
+  margin-top: 1px;
+}
+
+.body {
+  font-size: 12px;
+  color: #7982a9;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.time {
+  font-size: 10px;
+  color: #414868;
+  margin-right: 4px;
+}
+
+.notification-body-image {
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+.notification-action {
+  background: rgba(65, 72, 104, 0.45);
+  color: #a9b1d6;
+  border: 1px solid rgba(125, 207, 255, 0.1);
+  border-radius: 8px;
+  padding: 5px 14px;
+  margin: 4px 4px 8px;
+}
+
+.notification-action:hover {
+  background: rgba(157, 124, 216, 0.25);
+  border-color: rgba(187, 154, 247, 0.45);
+  color: #bb9af7;
+}
+
+/* ── Header ─────────────────────────────────────── */
+.widget-title {
+  color: #c0caf5;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 2px 4px 12px;
+  border-bottom: 1px solid rgba(187, 154, 247, 0.12);
+  margin-bottom: 10px;
+}
+
+.widget-title > button {
+  background: rgba(187, 154, 247, 0.1);
+  color: #bb9af7;
+  border: 1px solid rgba(187, 154, 247, 0.2);
+  border-radius: 8px;
+  padding: 5px 14px;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+}
+
+.widget-title > button:hover {
+  background: rgba(247, 118, 142, 0.15);
+  border-color: rgba(247, 118, 142, 0.4);
+  color: #f7768e;
+}
+
+/* ── Do Not Disturb ─────────────────────────────── */
+.widget-dnd {
+  padding: 12px 14px;
+  margin: 0 0 10px;
+  border-radius: 12px;
+  background: #1e2030;
+  border: 1px solid rgba(125, 207, 255, 0.1);
+  font-size: 13px;
+  color: #a9b1d6;
+}
+
+.widget-dnd > switch {
+  background: rgba(65, 72, 104, 0.9);
+  border: 1px solid rgba(125, 207, 255, 0.15);
+  border-radius: 20px;
+  min-height: 24px;
+  min-width: 48px;
+}
+
+.widget-dnd > switch:checked {
+  background: #9d7cd8;
+  border-color: rgba(187, 154, 247, 0.6);
+}
+
+.widget-dnd > switch slider {
+  background: #c0caf5;
+  border-radius: 50%;
+  min-height: 20px;
+  min-width: 20px;
+  margin: 2px;
+}
+
+.widget-dnd > switch:checked slider {
+  background: #1a1b2e;
+}
+
+/* ── Volume Widget ──────────────────────────────── */
+.widget-volume {
+  background: #1e2030;
+  border: 1px solid rgba(125, 207, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 0 0 10px;
+  color: #a9b1d6;
+}
+
+.widget-volume > box > button {
+  background: rgba(157, 124, 216, 0.15);
+  border: 1px solid rgba(187, 154, 247, 0.25);
+  border-radius: 8px;
+  color: #bb9af7;
+  padding: 5px 10px;
+  font-size: 16px;
+  min-width: 34px;
+  min-height: 34px;
+}
+
+.widget-volume > box > button:hover {
+  background: rgba(247, 118, 142, 0.18);
+  border-color: rgba(247, 118, 142, 0.45);
+  color: #f7768e;
+}
+
+.widget-volume > box > scale trough {
+  background: rgba(65, 72, 104, 0.6);
+  border-radius: 8px;
+  min-height: 6px;
+  margin: 0 6px;
+}
+
+.widget-volume > box > scale trough highlight {
+  background: #bb9af7;
+  border-radius: 8px;
+  min-height: 6px;
+}
+
+.widget-volume > box > scale trough slider {
+  background: #c0caf5;
+  border-radius: 50%;
+  min-height: 18px;
+  min-width: 18px;
+  margin: -6px 0;
+  border: 2px solid #bb9af7;
+}
+
+.widget-volume > box > scale trough slider:hover {
+  background: #bb9af7;
+  border-color: #c0caf5;
+}
+
+/* ── MPRIS Player — compact card ────────────────── */
+.widget-mpris {
+  background: #1e2030;
+  border: 1px solid rgba(125, 207, 255, 0.1);
+  border-radius: 14px;
+  margin: 0 0 10px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.widget-mpris-player {
+  padding: 12px 14px;
+}
+
+/* album art — square, flush left */
+.widget-mpris > box > stack > box > image {
+  border-radius: 8px;
+  min-width: 56px;
+  min-height: 56px;
+  margin-right: 12px;
+}
+
+/* track title */
+.widget-mpris-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #c0caf5;
+}
+
+/* artist / album */
+.widget-mpris-subtitle {
+  font-size: 11px;
+  color: #565f89;
+  margin-top: 2px;
+}
+
+/* controls row */
+.widget-mpris > box > stack > box > box {
+  spacing: 4px;
+  margin-top: 10px;
+}
+
+/* prev / next — ghost style */
+.widget-mpris > box > stack > box > box > button {
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: #565f89;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  font-size: 15px;
+}
+
+.widget-mpris > box > stack > box > box > button:hover {
+  background: rgba(125, 207, 255, 0.08);
+  color: #c0caf5;
+}
+
+/* play/pause — only this one has a visible bg */
+.widget-mpris > box > stack > box > box > button.play-pause-button {
+  background: rgba(157, 124, 216, 0.18);
+  border: 1px solid rgba(187, 154, 247, 0.3);
+  border-radius: 10px;
+  color: #bb9af7;
+  min-width: 40px;
+  min-height: 40px;
+  font-size: 16px;
+}
+
+.widget-mpris > box > stack > box > box > button.play-pause-button:hover {
+  background: rgba(157, 124, 216, 0.38);
+  border-color: #bb9af7;
+  color: #c0caf5;
+}
+
+/* progress bar */
+.widget-mpris > box > stack > box > scale trough {
+  background: rgba(65, 72, 104, 0.45);
+  border-radius: 4px;
+  min-height: 3px;
+  margin-top: 10px;
+}
+
+.widget-mpris > box > stack > box > scale trough highlight {
+  background: #bb9af7;
+  border-radius: 4px;
+}
+
+.widget-mpris > box > stack > box > scale trough slider {
+  background: #c0caf5;
+  border-radius: 50%;
+  min-height: 10px;
+  min-width: 10px;
+  margin: -3.5px 0;
+  border: 2px solid #bb9af7;
+}
+
+/* ── Scrollbar ──────────────────────────────────── */
+scrollbar {
+  background: transparent;
+  min-width: 3px;
+}
+
+scrollbar slider {
+  background: rgba(187, 154, 247, 0.2);
+  border-radius: 8px;
+  min-width: 3px;
+  min-height: 48px;
+}
+
+scrollbar slider:hover {
+  background: rgba(187, 154, 247, 0.5);
+}
