@@ -6,7 +6,7 @@
 }
 {
     "label" : "logout",
-    "action" : "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'",
+    "action" : "uwsm stop",
     "text" : "Logout (e)",
     "keybind" : "e"
 }

@@ -5,16 +5,17 @@
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = terminal .. " -e yazi"
+local waybar      = os.getenv("HOME") .. "/.config/hypr/scripts/toggle_waybar.sh"
 local browser     = "brave"
 local code        = "zeditor"
 local launcher    = "pkill rofi || rofi -show drun -show-icons"
 local runner      = "pkill rofi || rofi -show run"
 local emoji       = "pkill rofi || rofi -modi emoji -show emoji"
 local calc        = "pkill rofi || rofi -show calc -modi calc"
-local clipboard   = "pkill rofi || ~/.config/hypr/scripts/cliphist-rofi-img.sh"
+local clipboard   = "pkill rofi || " .. os.getenv("HOME") .. "/.config/hypr/scripts/cliphist-rofi-img.sh"
 local swaync      = "swaync-client -t -sw"
 local screenshot  =
-"hyprshot -m region --raw | satty --filename - --output-filename $HOME/Pictures/Screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png"
+"sh -c 'hyprshot -m region --raw | satty --filename - --output-filename $HOME/Pictures/Screenshots/$(date +\\'%Y-%m-%d_%H-%M-%S\\').png'"
 local wlogout     = "pkill wlogout || wlogout"
 
 
@@ -46,7 +47,7 @@ hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(screenshot))
 
 
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(secondMod .. " + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle_waybar.sh"))
+hl.bind(secondMod .. " + T", hl.dsp.exec_cmd(waybar))
 -- hl.bind(secondMod .. " + Q",
 --   hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
