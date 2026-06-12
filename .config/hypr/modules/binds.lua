@@ -15,7 +15,7 @@ local calc        = "pkill rofi || rofi -show calc -modi calc"
 local clipboard   = "pkill rofi || " .. os.getenv("HOME") .. "/.config/hypr/scripts/cliphist-rofi-img.sh"
 local swaync      = "swaync-client -t -sw"
 local screenshot  =
-"sh -c 'hyprshot -m region --raw | satty --filename - --output-filename $HOME/Pictures/Screenshots/$(date +\\'%Y-%m-%d_%H-%M-%S\\').png'"
+"hyprshot -m region --raw | satty --filename - --output-filename $HOME/Pictures/Screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png"
 local wlogout     = "pkill wlogout || wlogout"
 
 
@@ -96,139 +96,44 @@ hl.bind(mainMod .. " + mouse_up", hl.dsp.layout("move +col"))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- Laptop multimedia keys for volume and LCD brightness
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
+-- -- Laptop multimedia keys for volume and LCD brightness
+-- hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
+--   { locked = true, repeating = true })
+-- hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
+--   { locked = true, repeating = true })
+-- hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+--   { locked = true, repeating = true })
+-- hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+--   { locked = true, repeating = true })
+-- hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
+-- hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
+
+-- Volume
+hl.bind("XF86AudioRaiseVolume",
+  hl.dsp.exec_cmd("swayosd-client --output-volume raise"),
   { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
+
+hl.bind("XF86AudioLowerVolume",
+  hl.dsp.exec_cmd("swayosd-client --output-volume lower"),
   { locked = true, repeating = true })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+
+hl.bind("XF86AudioMute",
+  hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"),
   { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+
+-- Microphone
+hl.bind("XF86AudioMicMute",
+  hl.dsp.exec_cmd("swayosd-client --input-volume mute-toggle"),
   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
 
--- ==========================================
--- Audio Controls (SwayNC Notifications)
--- ==========================================
+-- Brightness
+hl.bind("XF86MonBrightnessUp",
+  hl.dsp.exec_cmd("swayosd-client --brightness raise"),
+  { locked = true, repeating = true })
 
--- Volume Up
-hl.bind(mainMod .. " + F11",
-  hl.dsp.exec_cmd([[
-    wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+
-
-    VOL=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100)}')
-
-    notify-send -e \
-      -i audio-volume-high \
-      -h string:x-canonical-private-synchronous:volume \
-      -h int:value:$VOL \
-      "󰕾 Volume" "$VOL%"
-  ]]),
-  { locked = true, repeating = true }
-)
-
--- Volume Down
-hl.bind(mainMod .. " + F10",
-  hl.dsp.exec_cmd([[
-    wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
-
-    VOL=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100)}')
-
-    notify-send -e \
-      -i audio-volume-low \
-      -h string:x-canonical-private-synchronous:volume \
-      -h int:value:$VOL \
-      "󰖀 Volume" "$VOL%"
-  ]]),
-  { locked = true, repeating = true }
-)
-
--- Toggle Speaker Mute
-hl.bind(mainMod .. " + F12",
-  hl.dsp.exec_cmd([[
-    wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-
-    if wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED; then
-      notify-send -e \
-        -i audio-volume-muted \
-        -h string:x-canonical-private-synchronous:volume \
-        "󰝟 Audio" "Muted"
-    else
-      VOL=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100)}')
-
-      notify-send -e \
-        -i audio-volume-high \
-        -h string:x-canonical-private-synchronous:volume \
-        -h int:value:$VOL \
-        "󰕾 Audio" "Unmuted ($VOL%)"
-    fi
-  ]]),
-  { locked = true, repeating = true }
-)
-
--- Toggle Microphone Mute
-hl.bind(mainMod .. " + F9",
-  hl.dsp.exec_cmd([[
-    wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
-
-    if wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED; then
-      notify-send -e \
-        -i audio-input-microphone \
-        -h string:x-canonical-private-synchronous:microphone \
-        "󰍭 Microphone" \
-        "Muted"
-    else
-      notify-send -e \
-        -i audio-input-microphone \
-        -h string:x-canonical-private-synchronous:microphone \
-        "󰍬 Microphone" \
-        "Unmuted"
-    fi
-  ]]),
-  { locked = true, repeating = true }
-)
-
--- ==========================================
--- Brightness Controls (SwayNC Notifications)
--- ==========================================
-
--- Brightness Up
-hl.bind(mainMod .. " + F8",
-  hl.dsp.exec_cmd([[
-    brightnessctl -e4 -n2 set 5%+
-
-    BRIGHT=$(brightnessctl get)
-    MAX=$(brightnessctl max)
-    PERCENT=$((BRIGHT * 100 / MAX))
-
-    notify-send -e \
-      -i display-brightness-high \
-      -h string:x-canonical-private-synchronous:brightness \
-      -h int:value:$PERCENT \
-      "󰃠 Brightness" "$PERCENT%"
-  ]]),
-  { locked = true, repeating = true }
-)
-
--- Brightness Down
-hl.bind(mainMod .. " + F7",
-  hl.dsp.exec_cmd([[
-    brightnessctl -e4 -n2 set 5%-
-
-    BRIGHT=$(brightnessctl get)
-    MAX=$(brightnessctl max)
-    PERCENT=$((BRIGHT * 100 / MAX))
-
-    notify-send -e \
-      -i display-brightness-low \
-      -h string:x-canonical-private-synchronous:brightness \
-      -h int:value:$PERCENT \
-      "󰃞 Brightness" "$PERCENT%"
-  ]]),
-  { locked = true, repeating = true }
-)
-
+hl.bind("XF86MonBrightnessDown",
+  hl.dsp.exec_cmd("swayosd-client --brightness lower"),
+  { locked = true, repeating = true })
 
 -- Requires playerctl
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
