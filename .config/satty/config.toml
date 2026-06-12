@@ -1,0 +1,19 @@
+[general]
+# Save annotated screenshots here
+output-filename = "~/Pictures/Screenshots/satty-%Y%m%d-%H%M%S.png"
+
+# Also copy to clipboard on save
+copy-command = "wl-copy"
+
+# Open fullscreen for easier annotation
+fullscreen = false
+
+# Early exit after save (no lingering window)
+early-exit = true
+
+# Starting tool (pointer, brush, line, arrow, rectangle, text, blur, crop)
+initial-tool = "arrow"
+
+[font]
+family = "JetBrainsMono Nerd Font"
+style  = "Bold"

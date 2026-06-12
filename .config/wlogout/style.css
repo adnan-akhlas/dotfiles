@@ -1,0 +1,101 @@
+/* Global Reset & Typography */
+* {
+  font-family: "JetBrainsMono Nerd Font Mono", sans-serif;
+  box-shadow: none;
+}
+
+/* Background Overlay with Glassmorphism (If supported by your compositor) */
+window {
+  background-color: rgba(26, 27, 38, 0.85);
+}
+
+/* Base Button Styling */
+button {
+  color: #a9b1d6;
+  background-color: rgba(36, 40, 59, 0.7);
+  background-repeat: no-repeat;
+  background-position: center 30%; /* Lifts the icon up slightly to make room for text */
+  background-size: 32px; /* Uniform icon sizing */
+  border: 2px solid rgba(65, 72, 104, 0.5);
+  border-radius: 16px; /* Smoother, more modern rounded corners */
+  margin: 12px;
+  padding: 16px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); /* Snappier, premium transition */
+}
+
+/* Global Hover & Focus States */
+button:hover {
+  background-color: rgba(59, 66, 97, 0.8);
+  border-color: #7aa2f7;
+  color: #7aa2f7;
+}
+
+/*button:focus,
+button:active {
+  background-color: #414868;
+  border-color: #7dcfff;
+  color: #7dcfff;
+  outline: none;
+}*/
+
+button:focus,
+button:active {
+  background-color: rgba(36, 40, 59, 0.7); /* Same as normal button */
+  border-color: rgba(65, 72, 104, 0.5); /* Same as normal button */
+  color: #a9b1d6; /* Same as normal button */
+  outline: none; /* Removes any default GTK outline */
+}
+
+/* Lock & Logout (Safe/Neutral Actions) */
+#lock:hover,
+#logout:hover {
+  background-color: rgba(156, 127, 240, 0.15);
+  border-color: #9d7cd8;
+  color: #9d7cd8;
+  box-shadow: 0 0 15px rgba(156, 127, 240, 0.3);
+}
+
+/* Suspend & Hibernate (Warning/Sleep Actions) */
+#suspend:hover,
+#hibernate:hover {
+  background-color: rgba(224, 175, 104, 0.15);
+  border-color: #e0af68;
+  color: #e0af68;
+  box-shadow: 0 0 15px rgba(224, 175, 104, 0.3);
+}
+
+/* Reboot (System Action) */
+#reboot:hover {
+  background-color: rgba(43, 194, 185, 0.15);
+  border-color: #2ac3de;
+  color: #2ac3de;
+  box-shadow: 0 0 15px rgba(43, 194, 185, 0.3);
+}
+
+/* Shutdown (Critical Action) */
+#shutdown:hover {
+  background-color: rgba(247, 118, 142, 0.15);
+  border-color: #f7768e;
+  color: #f7768e;
+  box-shadow: 0 0 20px rgba(247, 118, 142, 0.4);
+}
+
+/* --- Icon Images --- */
+#lock {
+  background-image: image(url("icons/lock_white.png"));
+}
+#logout {
+  background-image: image(url("icons/logout_white.png"));
+}
+#suspend {
+  background-image: image(url("icons/suspend_white.png"));
+}
+#hibernate {
+  background-image: image(url("icons/soft-reboot_white.png"));
+}
+#reboot {
+  background-image: image(url("icons/reboot_white.png"));
+}
+#shutdown {
+  background-image: image(url("icons/shutdown_white.png"));
+}

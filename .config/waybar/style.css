@@ -1,0 +1,259 @@
+/* =========================================================
+ * TOKYO NIGHT SAFE WAYBAR
+ * ========================================================= */
+
+* {
+  font-family: "JetBrainsMono Nerd Font Propo";
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: #c0caf5;
+}
+
+/* =========================================================
+ * WORKSPACES
+ * ========================================================= */
+
+#workspaces {
+  background: #1a1b26;
+  margin: 4px 4px;
+  padding: 2px 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(122, 162, 247, 0.12);
+}
+
+#workspaces button {
+  color: #565f89;
+  padding: 0 10px;
+  margin: 2px;
+  border-radius: 8px;
+  background: transparent;
+}
+
+#workspaces button:hover {
+  color: #7aa2f7;
+  background: rgba(122, 162, 247, 0.1);
+}
+
+#workspaces button.active {
+  color: #c0caf5;
+  background: rgba(122, 162, 247, 0.18);
+}
+
+#workspaces button.urgent {
+  color: #f7768e;
+  background: rgba(247, 118, 142, 0.12);
+}
+
+/* =========================================================
+ * MODULE BASE
+ * ========================================================= */
+
+#clock,
+#custom-calendar,
+#network,
+#custom-network-check,
+#pulseaudio,
+#bluetooth,
+#cpu,
+#memory,
+#temperature,
+#tray,
+#custom-notification,
+#idle_inhibitor,
+#power-profiles-daemon,
+#custom-quote {
+  background: #1a1b26;
+  margin: 4px 3px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(122, 162, 247, 0.08);
+}
+
+/* =========================================================
+ * HOVER EFFECTS
+ * ========================================================= */
+
+#clock:hover,
+#custom-calendar:hover,
+#network:hover,
+#custom-network-check:hover,
+#pulseaudio:hover,
+#bluetooth:hover,
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#tray:hover,
+#custom-notification:hover,
+#idle_inhibitor:hover,
+#power-profiles-daemon:hover,
+#custom-quote:hover {
+  background: #24283b;
+}
+
+/* =========================================================
+ * CLOCK
+ * ========================================================= */
+
+#clock {
+  color: #bb9af7;
+}
+
+/* =========================================================
+ * NETWORK
+ * ========================================================= */
+
+#network {
+  color: #2ac3de;
+}
+
+#network.disconnected {
+  color: #f7768e;
+}
+
+#custom-network-check {
+  color: #7aa2f7;
+}
+
+#custom-network-check.online {
+  color: #9ece6a;
+}
+
+#custom-network-check.offline {
+  color: #f7768e;
+}
+
+/* =========================================================
+ * AUDIO
+ * ========================================================= */
+
+#pulseaudio {
+  color: #7dcfff;
+  border: 1px solid rgba(125, 207, 255, 0.15);
+}
+
+#pulseaudio:hover {
+  border: 1px solid rgba(125, 207, 255, 0.3);
+}
+
+#pulseaudio.muted {
+  color: #565f89;
+}
+
+/* =========================================================
+ * BLUETOOTH
+ * ========================================================= */
+
+#bluetooth {
+  color: #73daca;
+}
+
+#bluetooth.disabled {
+  color: #565f89;
+}
+
+/* =========================================================
+ * CPU / MEMORY
+ * ========================================================= */
+
+#cpu,
+#memory {
+  color: #e0af68;
+}
+
+/* =========================================================
+ * TEMPERATURE
+ * ========================================================= */
+
+#temperature {
+  color: #f7768e;
+}
+
+#temperature.critical {
+  color: #ff007c;
+}
+
+/* =========================================================
+ * TRAY
+ * ========================================================= */
+
+#tray {
+  color: #73daca;
+}
+
+/* =========================================================
+ * NOTIFICATIONS
+ * ========================================================= */
+
+#custom-notification {
+  color: #73daca;
+}
+
+#custom-notification.notification {
+  color: #f7768e;
+}
+
+#custom-notification.dnd-notification,
+#custom-notification.dnd-none {
+  color: #bb9af7;
+}
+
+/* =========================================================
+ * IDLE INHIBITOR
+ * ========================================================= */
+
+#idle_inhibitor {
+  color: #565f89;
+}
+
+#idle_inhibitor.activated {
+  color: #9ece6a;
+}
+
+/* =========================================================
+ * POWER PROFILE
+ * ========================================================= */
+
+#power-profiles-daemon {
+  color: #7aa2f7;
+}
+
+#power-profiles-daemon.power-saver {
+  color: #9ece6a;
+}
+
+#power-profiles-daemon.balanced {
+  color: #7aa2f7;
+}
+
+#power-profiles-daemon.performance {
+  color: #f7768e;
+}
+
+/* =========================================================
+ * QUOTE
+ * ========================================================= */
+
+#custom-quote {
+  color: #c0caf5;
+}
+
+/* =========================================================
+ * TOOLTIP
+ * ========================================================= */
+
+tooltip {
+  background: #1a1b26;
+  border: 1px solid rgba(122, 162, 247, 0.25);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+tooltip label {
+  color: #c0caf5;
+  font-size: 13px;
+}

@@ -13,7 +13,8 @@ local emoji       = "pkill rofi || rofi -modi emoji -show emoji"
 local calc        = "pkill rofi || rofi -show calc -modi calc"
 local clipboard   = "pkill rofi || ~/.config/hypr/scripts/cliphist-rofi-img.sh"
 local swaync      = "swaync-client -t -sw"
-local screenshot  = "flameshot gui"
+local screenshot  =
+"hyprshot -m region --raw | satty --filename - --output-filename $HOME/Pictures/Screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png"
 local wlogout     = "pkill wlogout || wlogout"
 
 
