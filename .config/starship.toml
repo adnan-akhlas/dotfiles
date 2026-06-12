@@ -1,92 +1,75 @@
-# Tokyo Night Starship Prompt
-
-add_newline = false
+"$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-$cmd_duration $directory$git_branch
-  $character"""
-
-[fill]
-symbol = "-"
-style = "#565f89"
+[ 󰣇 ](bg:#7aa2f7 fg:#1a1b26)\
+[](bg:#3b4261 fg:#7aa2f7)\
+$directory\
+[](fg:#3b4261 bg:#24283b)\
+$git_branch\
+$git_status\
+[](fg:#24283b bg:#1f2335)\
+$nodejs\
+$bun\
+$rust\
+$golang\
+$php\
+[](fg:#1f2335 bg:#16161e)\
+$time\
+[ ](fg:#16161e)\
+\n$character"""
 
 [character]
-success_symbol = "[ ](bold #9ece6a)"
-error_symbol = "[ ](bold #f7768e)"
-
-[package]
-disabled = true
-
-[git_branch]
-symbol = "󰘬"
-truncation_length = 12
-truncation_symbol = ""
-format = " 󰜥 [](bold #bb9af7)[$symbol $branch(:$remote_branch)](fg:#1a1b26 bg:#bb9af7)[](bold #bb9af7)"
-
-[git_commit]
-commit_hash_length = 4
-tag_symbol = " "
-
-[git_state]
-format = '[\($state( $progress_current of $progress_total)\)]($style) '
-cherry_pick = "[🍒 PICKING](bold #f7768e)"
-
-[git_status]
-conflicted = " 🏳 "
-ahead = " 🏎💨 "
-behind = " 😰 "
-diverged = " 😵 "
-untracked = " 🤷 "
-stashed = " 📦 "
-modified = " 📝 "
-staged = '[++\($count\)](#9ece6a)'
-renamed = " ✍️ "
-deleted = " 🗑 "
-
-[hostname]
-ssh_only = false
-format = "[•$hostname](bg:#7dcfff bold fg:#1a1b26)[](bold #7dcfff)"
-trim_at = ".companyname.com"
-disabled = false
-
-[line_break]
-disabled = false
-
-[memory_usage]
-disabled = true
-threshold = -1
-symbol = " "
-style = "bold #9ece6a"
-
-[time]
-disabled = true
-format = '🕙[\[ $time \]]($style) '
-time_format = "%T"
-
-[username]
-style_user = "bold bg:#7aa2f7 fg:#1a1b26"
-style_root = "bold #f7768e"
-format = "[](bold #7aa2f7)[$user]($style)"
-disabled = false
-show_always = true
+success_symbol = "[❯](bold #73daca)"
+error_symbol = "[❯](bold #f7768e)"
 
 [directory]
-home_symbol = " "
-read_only = "  "
-style = "bg:#24283b fg:#c0caf5"
-truncation_length = 2
-truncation_symbol = ".../"
-format = "[](bold #24283b)[󰉋 → $path]($style)[](bold #24283b)"
+style = "fg:#c0caf5 bg:#3b4261"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
 
 [directory.substitutions]
-"Desktop" = " "
-"Documents" = " "
-"Downloads" = " "
-"Music" = "󰎈 "
-"Pictures" = " "
-"Videos" = " "
-"GitHub" = "󰊤 "
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
 
-[cmd_duration]
-min_time = 0
-format = "[](bold #ff9e64)[󰪢 $duration](bold fg:#1a1b26 bg:#ff9e64)[](bold #ff9e64)"
+[git_branch]
+symbol = ""
+style = "bg:#24283b"
+format = '[[ $symbol $branch ](fg:#bb9af7 bg:#24283b)]($style)'
+
+[git_status]
+style = "bg:#24283b"
+format = '[[($all_status$ahead_behind )](fg:#f7768e bg:#24283b)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:#1f2335"
+format = '[[ $symbol ($version) ](fg:#7abc6d bg:#1f2335)]($style)'
+
+[bun]
+symbol = ""
+style = "bg:#1f2335"
+format = '[[ $symbol ($version) ](fg:#ff9e64 bg:#1f2335)]($style)'
+
+[rust]
+symbol = ""
+style = "bg:#1f2335"
+format = '[[ $symbol ($version) ](fg:#ff9e64 bg:#1f2335)]($style)'
+
+[golang]
+symbol = ""
+style = "bg:#1f2335"
+format = '[[ $symbol ($version) ](fg:#0db9d7 bg:#1f2335)]($style)'
+
+[php]
+symbol = ""
+style = "bg:#1f2335"
+format = '[[ $symbol ($version) ](fg:#7ed4fc bg:#1f2335)]($style)'
+
+[time]
+disabled = false
+time_format = "%r"
+style = "bg:#16161e"
+format = '[[  $time ](fg:#e0af68 bg:#16161e)]($style)'
